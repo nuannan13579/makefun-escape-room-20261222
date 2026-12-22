@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Study — an escape room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="titlebar">
+    <h1>🕰️ The Clockmaker's Study</h1>
+    <p class="subtitle">One locked room. Three locks. Every clue is already in plain sight.</p>
+    <div class="title-actions">
+      <button id="hintBtn" type="button">💡 Hint <span class="kbd">H</span></button>
+      <button id="soundBtn" type="button">🔊 Sound on</button>
+      <button id="restartBtn" type="button">↺ Restart</button>
+    </div>
+  </header>
+
+  <section id="roomWrap">
+    <canvas id="room" width="1280" height="720" aria-label="The clockmaker's study. Click objects to examine them."></canvas>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Zoom panel: keypad / dial / note / painting close-ups -->
+    <div id="zoom" hidden>
+      <div id="zoomCard">
+        <button id="zoomClose" type="button" aria-label="Close">✕</button>
+        <h2 id="zoomTitle"></h2>
+        <div id="zoomBody"></div>
+      </div>
+    </div>
+
+    <!-- Victory overlay -->
+    <div id="victory" hidden>
+      <div id="victoryCard">
+        <div class="victory-sun">🌅</div>
+        <h2>You escaped the study!</h2>
+        <p id="victoryText"></p>
+        <p class="victory-stats" id="victoryStats"></p>
+        <button id="playAgainBtn" type="button">↺ Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="hud">
+    <div id="message" role="status" aria-live="polite">The door clicks shut behind you. The wall clock has stopped — and nothing in this room is decoration.</div>
+    <div id="inventoryBar">
+      <span class="inv-label">🎒 Inventory</span>
+      <div id="inventory"></div>
+      <span id="objective"></span>
+    </div>
+    <p class="controls">Mouse: click objects &amp; inventory · Keyboard: <span class="kbd">0–9</span> keypad, <span class="kbd">←→</span> dial, <span class="kbd">H</span> hint, <span class="kbd">Esc</span> close</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
